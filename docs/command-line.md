@@ -27,6 +27,12 @@ On Windows the program is `lithops.exe`.
 | `--no-affinity` | off | Do not pin threads to CPUs |
 | `--cpu-priority N` | `1` | `0` idle, `1` below normal, `2` normal |
 
+## Benchmark report
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--no-report`, `--no-benchmark` | off | Do not send the one-time benchmark report (see the README) |
+
 The default thread count is one per entry in `--cpus` if you give it, otherwise all logical CPUs but one.
 
 ## Environment variables
@@ -34,6 +40,7 @@ The default thread count is one per entry in `--cpus` if you give it, otherwise 
 | Variable | Effect |
 |---|---|
 | `LITHOPS_PLAIN` | Set to any value to turn off the full-screen panel on Windows and print plain lines |
+| `LITHOPS_NO_REPORT` | Set to anything other than empty or `0` to turn off the one-time benchmark report (same as `--no-report`) |
 | `RUST_LOG` | Overrides the log level |
 
 All other settings are given on the command line.

@@ -31,7 +31,7 @@ On Windows the program is `lithops.exe`.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--no-report`, `--no-benchmark` | off | Do not send the one-time benchmark report (see the README) |
+| `--no-report`, `--no-benchmark` | off | Do not send the one-time benchmark reports, to either site (see the README) |
 
 The default thread count is one per entry in `--cpus` if you give it, otherwise all logical CPUs but one.
 

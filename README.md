@@ -39,14 +39,14 @@ Lithops Miner has a **developer fee of 1.5 %**, mined automatically on the pool 
 
 ## Benchmark sharing
 
-By default, the miner shares a benchmark so the public figures on `lithops-benchmark.joonet.my` come from real machines. It sends **one** report, 30 seconds after mining starts, and then nothing more until the next start.
+By default, the miner shares a benchmark so the public figures on `lithops-benchmark.joonet.my` and `htn-dl.foztor.net` come from real machines. It sends **one** report to each, 30 seconds after mining starts, and then nothing more until the next start.
 
-**What is sent**
+**What is sent to `lithops-benchmark.joonet.my`**
 
 - **Hashrate** — the average of seconds 5 to 30
 - **CPU model**
 - **Threads** — the number of mining threads, and of logical processors
-- **Miner details** — the miner version, the kernel in use (`avx2` or `avx512`) and the operating system
+- **Miner details** — the miner's name (`lithops`) and version, the kernel in use (`avx2` or `avx512`) and the operating system
 - **A random installation ID** (see below)
 
 **What is not sent:** your wallet, worker name, pool or IP address. (A network provider in front of the site sees the connection, as with any website.)
@@ -55,9 +55,13 @@ By default, the miner shares a benchmark so the public figures on `lithops-bench
 
 The first time it reports, the miner creates a random ID and keeps it in a small file (`%APPDATA%\lithops\install_id` on Windows, `~/.config/lithops/install_id` on Linux). It exists only so the same installation is not counted twice on the benchmark page. It is just random characters: it is not derived from your hardware, wallet, worker name or pool, and holds no information about you or your machine. Delete the file at any time to get a new one.
 
-The site publishes only the median per processor model (with a single installation of a model, that is its own figure). It never publishes IDs, times or any per-installation list.
+That site lists each installation's own figure as one row (processor model, kernel, threads, hashrate, miner name and version, and how many days ago it last reported). It never publishes IDs, operating system or exact times.
 
-Turn it off with `--no-report` (or `--no-benchmark`) or by setting `LITHOPS_NO_REPORT=1`. Then the miner makes no connection to the site and creates no file.
+**What is sent to `htn-dl.foztor.net`**
+
+This is a separate benchmark site, not run by us. It gets the CPU model with the number of mining threads, the miner's name and version, the same average hashrate and a second ID made from the installation ID. It **stores the IP address** the report came from, and keeps the best hashrate for each ID and miner version. Your wallet, worker name and pool are not sent to it.
+
+Turn it off with `--no-report` (or `--no-benchmark`) or by setting `LITHOPS_NO_REPORT=1`. Then the miner makes no connection to either site and creates no file.
 
 ## Measured performance
 
